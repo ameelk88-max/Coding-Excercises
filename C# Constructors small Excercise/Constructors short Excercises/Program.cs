@@ -1,5 +1,8 @@
 ﻿namespace Constructors_short_Excercises
-{
+{ 
+    // Constructors Questions
+
+
     /* Task 1, easy: Create a class called "Car" with the properties Brand and Year.
     Write a constructor that sets both values. In the program, create a car and print its data to the console.     Schwierigkeit: Einfach     */
 
@@ -30,30 +33,64 @@
          Owner = owner; 
          Balance = balance;
         }
-        public BankAccount (string owner) : this(owner, 0) { }  // Second costructor this will find alone the suitable Constructor I wrote before
-        
+
+        public BankAccount(string owner) : this (owner, 0) // "this" will use the last constructor and gives it owner string and 0 as parameters, because it has exactly same number of parameters  
+        {
+            
+        }
+
     }
 
-    /* Task 3, hard: Create a class called "Student" with a Name and a list of grades.
-     * The constructor should check that the name is not empty, otherwise throw an 
-     * exception. Also write a copy constructor that creates an independent copy of
-     * an existing student, including its own grades list. Prove in the program that
-     * changing the copy does not change the original.*/
-
-    
-    class Student 
+    /* Exercise 4, difficult: hard. Create a class "BankAccount2" with Id, Owner and Balance.
+     *
+     * 1. The Id is assigned automatically: the first account gets 1, the next gets 2, and so on.
+     *    (Hint: static counter).
+     *
+     * 2. There are three constructors that call each other using this(...):
+     *    - BankAccount(string owner)                      -> Starting balance 0
+     *    - BankAccount(string owner, double startBalance) -> The main constructor
+     *    - BankAccount(BankAccount other)                 -> Copy constructor
+     *
+     * 3. The main constructor checks: Owner must not be empty and the
+     *    starting balance must not be negative. Otherwise, an exception is thrown.
+     *
+     * 4. The copy gets a NEW Id, but the same Owner and the same Balance.
+     * */
+    class BankAccount2
     {
-     public string Name { get; set; }
-     public List<int> GradesList { get; set; }
+        // write Variables
+        static int nextId; // speichert Fortschritt
+        public int id;
+        public string Owner;
+        public double Balance;
 
-      public Student (string name,List<int> gradesList )// make Constructor
-      {
-            if (Name == null) { throw new ArgumentException("nostudent's name not found"); } // if no student was found throw error
-            Name = name; 
-            GradesList = new List<int>(gradesList);   
-      }    
-        
+        public BankAccount2(string owner)
+        {
+            if (string.IsNullOrWhiteSpace(owner))
+            {
+                throw new ArgumentException("Wrong values");
+            }
+
+            id = ++nextId; // static nextID will save the new value with +1 so no 2 ids have the same value
+            Owner = owner;
+        }
+
+        public BankAccount2(string owner, double startBalance) : this(owner)
+        {
+            if (startBalance < 0)
+            {
+                throw new ArgumentException("Wrong values");
+            }
+
+            Balance = startBalance; // change only this because the last Constructor will change the owner
+        }
+
+        public BankAccount2(BankAccount2 other) : this(other.Owner, other.Balance) // get the values of the Object that you put as parameter
+        {
+
+        }
     }
+
 
 
     internal class Program
@@ -67,6 +104,12 @@
             // second task
             BankAccount account = new BankAccount("Olivar");
             Console.WriteLine("Owner is " + account.Owner+ " Balance:" + account.Balance);
+
+            //third Task
+            BankAccount2 obj = new BankAccount2("Max",3000);
+            BankAccount2 obj2 = new BankAccount2(obj);
+            Console.WriteLine(obj2.Owner +" has " +obj2.Balance);
         }
     }
 }
+
