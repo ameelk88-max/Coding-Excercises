@@ -1,5 +1,8 @@
 ﻿using System.Linq.Expressions;
+using System.Runtime.ConstrainedExecution;
 using System.Security.Cryptography.X509Certificates;
+using System.Xml.Linq;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace ArraysÜbungen
 {
@@ -12,57 +15,22 @@ namespace ArraysÜbungen
     Füllen Sie den Array mit Zufallswerten zwischen 1 und 20, sortieren Sie den Array in aufsteigender/absteigender Richtung   und geben Sie je die Werte aus
     Bestimmen Sie die Summe der Werte innerhalb Ihres Arrays*/
 
- /*
-
-
-
-
-
-
-
-
-
-Aufgabe 4 !vorsicht hier brauchen wir noch Methoden !
-Programmieraufgabe: Der QuickSort-Algorithmus (Teile und herrsche)
-Ausgangslage
-Entwickeln Sie ein C#-Programm, welches das folgende Array erzeugt und danach modifiziert:
-int[] zahlen = { 5, 8, 1, 3, 9, 2, 7, 4, 6 };
-a) Das Fundament: Die Partitionierung (Aufteilen)
-Bevor wir rekursiv werden, bauen wir den Kern des Algorithmus. Ziel ist es, das Array anhand eines Pivot-Elements (einem "Ankerwert") aufzuteilen. Wir wählen als Pivot immer das letzte Element des aktuellen Bereichs.
-Wählen Sie das letzte Element (6) als Pivot.
-Erstellen Sie eine Routine, die den Bereich von links nach rechts durchläuft.
-Die Modifikation: Jede Zahl, die kleiner oder gleich dem Pivot (6) ist, wird nach links getauscht. Jede Zahl, die größer ist, wandert nach rechts.
-Am Ende des Durchlaufs wird das Pivot-Element selbst an die richtige Stelle dazwischen getauscht.
-Ergebnis dieses Schritts: Alle Zahlen links vom Pivot sind kleiner als 6, alle Zahlen rechts davon sind größer. (z.B. 5, 1, 3, 2, 4, [6], 7, 9, 8)
-b) Umgang mit den Array-Grenzen (Index-Absicherung)
-Da QuickSort im Verlauf der Aufgabe immer kleinere Teilstücke des Arrays sortieren muss, dürfen wir nicht mehr starr von 0 bis zur Gesamtlänge laufen.
-Schreiben Sie Ihre Routine aus a) so um, dass sie zwei Variablen akzeptiert: links (Startindex des Bereichs) und rechts (Endindex des Bereichs).
-Achten Sie penibel darauf, dass Ihre Schleifen- und Tauschindizes niemals links unterschreiten oder rechts überschreiten (Vermeidung der IndexOutOfRangeException).
-Geben Sie das Array nach diesem ersten "Aufteilen" auf dem Bildschirm aus.
-c) Der Sprung in die Rekursion (Die Zählschleife wird ersetzt)
-Beim BubbleSort haben wir eine 10x Zählschleife genutzt. Bei QuickSort nutzen wir stattdessen die Rekursion (eine Methode, die sich selbst aufruft), um die Teilstücke zu sortieren.
-Verpacken Sie Ihre Logik aus a) und b) in eine Methode QuickSort(int[] arr, int links, int rechts).
-Nachdem die Partitionierung (Schritt a) fertig ist, liefert sie die endgültige Position des Pivot-Elements zurück (nennen wir sie pivotIndex).
-Der rekursive Aufruf: Rufen Sie in der Methode sich selbst zweimal auf:
-Einmal für den linken Teil: QuickSort(arr, links, pivotIndex - 1);
-Einmal für den rechten Teil: QuickSort(arr, pivotIndex + 1, rechts);
-Die Abbruchbedingung: Die Methode darf sich nur dann selbst aufrufen, wenn links < rechts ist (also das Teilstück mindestens zwei Zahlen enthält).
-Lassen Sie das Programm laufen. Wie lautet Ihr Ergebnis auf dem Bildschirm?
-d) Die Umkehrung: Absteigend sortieren
-Schreiben Sie Ihr Programm (die Partitionierung aus Schritt a) so um, dass das Array am Ende absteigend (von groß nach klein) sortiert ist.
-Die Änderung: Diesmal sollen die Zahlen so aufgeteilt werden, dass alle Werte, die größer oder gleich dem Pivot-Element sind, nach links wandern, und die kleineren nach rechts.
-e) Der finale Test der absteigenden Rekursion
-Lassen Sie auch diese modifizierte Routine rekursiv über das Array laufen.
-Wie lautet das finale Ergebnis auf dem Bildschirm für das Start-Array { 5, 8, 1, 3, 9, 2, 7, 4, 6 }?
-*/
+ 
     internal class Program
     {
         public static int[] newArray;
         static void Main(string[] args)
         {
-            Aufgabe3();
-        }
+            
+           /* int[] Zahlen = { 3,45,6,6,7,4,2,34,5,5};
+            array03(Zahlen); */
+            
+            /*int[] numbers = { 5, 4, 3, 2, 1, 9, 8, 7, 6, 0 };
+            Aufgabe4C(numbers,3,4);*/
 
+            
+        }
+        
         // Methoden der Aufgabe 1
 
         // Fülle den Array mit den Werten 0-19 und geben Sie die Werte aus
@@ -173,6 +141,7 @@ Wie lautet das finale Ergebnis auf dem Bildschirm für das Start-Array { 5, 8, 1
             for(int i =0; i < array.Length; i++) 
             {
                 array[i] = rnd.Next(1, 7);
+                Thread.Sleep(5); // kurz warten, um die Zahlen wirklich zufällig zu generieren
             }
             // Berechne Die Summe aller Elemente des Arrays und gib sie aus
             int summe = 0;
@@ -208,31 +177,293 @@ Wie lautet das finale Ergebnis auf dem Bildschirm für das Start-Array { 5, 8, 1
         */
         static void Aufgabe3()
         {
-            int[] numbers = { 5, 4, 3, 2, 1, 9, 8, 7, 6, 0 }; // erzeuge array mit den folgenden Werten
-            int zähler = 0;
-            // mach Programm 10 Mal Laufen 
-          while(zähler < 10) 
-          {
-           zähler++;
-            for(int i = 0; i < numbers.Length-1; i++)
+            // a), b), c): Zahlen aufsteigend sortieren
+            int[] numbers = { 5, 4, 3, 2, 1, 9, 8, 7, 6, 0 };
+
+            for (int zähler = 0; zähler < 10; zähler++) // wiederhole Schleife 10 Mal
             {
-                // Vergleiche Elemente und ändere ihre Folge wenn element A >  b ist
-                if (numbers[i] > numbers[i + 1] ) 
+                for (int i = 0; i < numbers.Length - 1; i++)
                 {
-                    int temp = numbers[i + 1]; // speichere den aktuellen Wert von numbers[i + 1]
-                    numbers[i + 1] = numbers[i];
-                    numbers[i] = temp;
-                
+                    if (numbers[i] > numbers[i + 1]) // Tausche zwischen Zahlen
+                    {
+                        int temp = numbers[i]; 
+                        numbers[i] = numbers[i + 1];
+                        numbers[i + 1] = temp;
+                    }
                 }
-            }
-            // gib alle Werte aus
-            foreach (int a in numbers)
-            {
-                Console.Write(a + " ");
-            }
+                //Ausgabe
+                foreach (int a in numbers)
+                {
+                    Console.Write(a + " ");
+                }
                 Console.WriteLine();
-          }
+            }
+
+
+            // d), e): Zahlen absteigend sortieren
+            numbers = new int[] { 5, 4, 3, 2, 1, 9, 8, 7, 6, 0 }; 
+
+            for (int zähler = 0; zähler < 10; zähler++) // 10 Mal laufen lassen
+            {
+                for (int i = 0; i < numbers.Length - 1; i++)
+                {
+                    if (numbers[i] < numbers[i + 1]) //Zahlen neu Sortieren nach a < b
+                    {
+                        int temp = numbers[i];
+                        numbers[i] = numbers[i + 1];
+                        numbers[i + 1] = temp;
+                    }
+                }
+                //Ausgabe
+                foreach (int a in numbers)
+                {
+                    Console.Write(a + " ");
+                }
+                Console.WriteLine();
+            }
+
+
+            // f): Zeichenkette aufsteigend sortieren
+            char[] letters = "Mohrhuhn4Ever".ToCharArray();
+
+            for (int zähler = 0; zähler < 10; zähler++)
+            {
+                for (int i = 0; i < letters.Length - 1; i++)
+                {
+                    if (letters[i] > letters[i + 1])
+                    {
+                        char temp = letters[i];
+                        letters[i] = letters[i + 1];
+                        letters[i + 1] = temp;
+                    }
+                }
+
+                foreach (char a in letters)
+                {
+                    Console.Write(a);
+                }
+                Console.WriteLine();
+            }
 
         }
+        /*
+    Aufgabe 4 !vorsicht hier brauchen wir noch Methoden !
+    Programmieraufgabe: Der QuickSort-Algorithmus (Teile und herrsche)
+    Ausgangslage
+    Entwickeln Sie ein C#-Programm, welches das folgende Array erzeugt und danach modifiziert:
+    int[] zahlen = { 5, 8, 1, 3, 9, 2, 7, 4, 6 };
+    a) Das Fundament: Die Partitionierung (Aufteilen)
+    Bevor wir rekursiv werden, bauen wir den Kern des Algorithmus. Ziel ist es, das Array anhand eines Pivot-Elements (einem "Ankerwert") aufzuteilen. Wir wählen als Pivot immer das letzte Element des aktuellen Bereichs.
+    Wählen Sie das letzte Element (6) als Pivot.
+    Erstellen Sie eine Routine, die den Bereich von links nach rechts durchläuft.
+    Die Modifikation: Jede Zahl, die kleiner oder gleich dem Pivot (6) ist, wird nach links getauscht. Jede Zahl, die größer ist, wandert nach rechts.
+    Am Ende des Durchlaufs wird das Pivot-Element selbst an die richtige Stelle dazwischen getauscht.
+    Ergebnis dieses Schritts: Alle Zahlen links vom Pivot sind kleiner als 6, alle Zahlen rechts davon sind größer. (z.B. 5, 1, 3, 2, 4, [6], 7, 9, 8)
+    */
+        static void Aufgabe4() 
+        {
+            int[] zahlen = { 5, 8, 1, 3, 9, 2, 7, 4, 6 }; //erzeuge Array
+            //a
+            int pivot = zahlen[zahlen.Length-1]; // Letzten Wert dex Arrays anhand der Index auswählen 
+          
+            int grenze = 0; // Grenze markieren
+            for (int i =0; i<zahlen.Length-1; i++) // für jedes Element außer dem letzten einmal laufen
+            {
+                // Wenn die Zahl kleiner als der Pivot, tausche sie mit der Zahl an der Stelle der Grenze ud erhöhe Grenze um 1
+                if (zahlen[i] <= pivot) 
+                {
+                    int temp = zahlen[i];  // den Wert temporär speichern
+                    zahlen[i] = zahlen[grenze];//Tausche die Position mit dem Grenzwert
+                    zahlen[grenze] = temp;
+                    grenze++;
+                }
+            }
+                // Jetzt muss noch die Position des Pivots geändert. 
+                zahlen[zahlen.Length - 1] = zahlen[grenze];
+                zahlen[grenze] = pivot;
+
+                foreach(int x in zahlen)
+                { Console.Write(x +" "); }
+            
+        }
+    /*Aufgabe 4b) Umgang mit den Array-Grenzen (Index-Absicherung)
+    Da QuickSort im Verlauf der Aufgabe immer kleinere Teilstücke des Arrays sortieren muss, dürfen wir nicht mehr starr von 0 bis zur Gesamtlänge laufen.
+    Schreiben Sie Ihre Routine aus a) so um, dass sie zwei Variablen akzeptiert: links (Startindex des Bereichs) und rechts (Endindex des Bereichs).
+    Achten Sie penibel darauf, dass Ihre Schleifen- und Tauschindizes niemals links unterschreiten oder rechts überschreiten (Vermeidung der IndexOutOfRangeException).
+    Geben Sie das Array nach diesem ersten "Aufteilen" auf dem Bildschirm aus*/
+
+        static void Aufgabe4B() 
+        {
+            int[] zahlen = { 5, 8, 1, 3, 9, 2, 7, 4, 6 }; // Array zurücksetzen
+             
+            //Start-und Endindex auswählen
+            int startindex = 2;
+            int Endindex = 4;
+            int pivot = zahlen[Endindex]; // Letzten Wert dex Arrays anhand der Index auswählen
+            int grenze = 0;
+            for(int i=startindex; i<Endindex; i++) 
+            {
+            // Wenn die Zahl kleiner als der Pivot, tausche sie mit der Zahl an der Stelle der Grenze ud erhöhe Grenze um 1
+                if (zahlen[i] <= pivot)
+                {
+                    int temp = zahlen[i];  // den Wert temporär speichern
+                    zahlen[i] = zahlen[grenze];//Tausche die Position mit dem Grenzwert
+                    zahlen[grenze] = temp;
+                    grenze++;
+                }
+            }
+            // Jetzt muss noch die Position des Pivots geändert. 
+            zahlen[zahlen.Length - 1] = zahlen[grenze];
+            zahlen[grenze] = pivot;
+
+            foreach (int x in zahlen)
+            { Console.Write(x + " "); }
+        }
+        /* Aufgabe 4 c) Der Sprung in die Rekursion(Die Zählschleife wird ersetzt)
+      Beim BubbleSort haben wir eine 10x Zählschleife genutzt.Bei QuickSort nutzen wir stattdessen die Rekursion(eine Methode, die sich selbst aufruft), um die Teilstücke zu sortieren.
+      Verpacken Sie Ihre Logik aus a) und b) in eine Methode QuickSort(int[] arr, int links, int rechts).
+      Nachdem die Partitionierung(Schritt a) fertig ist, liefert sie die endgültige Position des Pivot-Elements zurück(nennen wir sie pivotIndex).
+      Der rekursive Aufruf: Rufen Sie in der Methode sich selbst zweimal auf:
+      Einmal für den linken Teil: QuickSort(arr, links, pivotIndex - 1);
+      Einmal für den rechten Teil: QuickSort(arr, pivotIndex + 1, rechts);
+      Die Abbruchbedingung: Die Methode darf sich nur dann selbst aufrufen, wenn links<rechts ist(also das Teilstück mindestens zwei Zahlen enthält).
+      Lassen Sie das Programm laufen.Wie lautet Ihr Ergebnis auf dem Bildschirm?*/
+        static void Aufgabe4C(int[] arr, int links, int rechts) 
+        {
+            int pivot = arr[rechts];
+            int grenze = links;
+            
+            for(int i =links; i < rechts; i++) 
+            {
+                // Wenn die Zahl kleiner als der Pivot, tausche sie mit der Zahl an der Stelle der Grenze ud erhöhe Grenze um 1
+                if (arr[i] <= pivot)
+                {
+                    int temp = arr[i];  // den Wert temporär speichern
+                    arr[i] = arr[grenze];//Tausche die Position mit dem Grenzwert
+                    arr[grenze] = temp;
+                    grenze++;
+                }
+            }
+            // Jetzt muss noch die Position des Pivots geändert.
+            arr[arr.Length - 1] = arr[grenze];
+            arr[grenze] = pivot;
+
+            foreach (int x in arr)
+            { Console.Write(x + " "); }
+            Console.WriteLine();
+            int pivotIndex = grenze; //  liefert sie die endgültige Position des Pivot-Elements
+
+            Aufgabe4C(arr, links, pivotIndex - 1);
+            Aufgabe4C(arr, pivotIndex+1, rechts);
+        }
+
+     /*  
+     d) Die Umkehrung: Absteigend sortieren
+     Schreiben Sie Ihr Programm (die Partitionierung aus Schritt a) so um, dass das Array am Ende absteigend (von groß nach klein) sortiert ist.
+     Die Änderung: Diesmal sollen die Zahlen so aufgeteilt werden, dass alle Werte, die größer oder gleich dem Pivot-Element sind, nach links wandern, und die kleineren nach rechts.
+     e) Der finale Test der absteigenden Rekursion
+     Lassen Sie auch diese modifizierte Routine rekursiv über das Array laufen.
+     Wie lautet das finale Ergebnis auf dem Bildschirm für das Start-Array { 5, 8, 1, 3, 9, 2, 7, 4, 6 }?
+     */
+
+
+     /* Programmieraufgaben
+     array01
+     Entwickeln Sie ein Programm, um die Namen aller Teilnehmer Ihrer Klasse über die
+     Tastatur zu erfassen und in einem Array abzulegen.Anschließend sollen die Werte der
+     Liste am Monitor angezeigt werden*/
+
+        static void array01() 
+       {
+            Console.WriteLine("Geben Sie Anzahl der Teilnehmer der Klasse ein");
+            int anzahl = Convert.ToInt32(Console.ReadLine()); // Anzahl der Teilnehmer speichern
+            string[] alleTeilnehmer = new string[anzahl]; // array erstellen mit Länge der Anzahl der Teilnehmer
+
+            for(int i= 0; i< alleTeilnehmer.Length; i++) //wiederhole für jeden Teilnehmer einmal
+            {
+                Console.WriteLine($"Schreiben Sie den Namen vom Teilnehmer {i+1}");
+                string temp = Console.ReadLine(); // Namen lesen
+                alleTeilnehmer[i] = temp; // Speichere die eingegebenen Namen im Array
+            
+            }
+            Console.WriteLine("Alle Teilnehmer sind");
+            foreach(string x in alleTeilnehmer) { Console.WriteLine(x); } //Ausgabe
+       }
+     /*
+    array02
+    Entwickeln Sie ein Programm, das die Zeichen 'a' und 'A' in einem Array 'Text' zählt.
+    Natürlich müssen Sie das Array durch Tastatureingaben vorher entsprechend füllen.
+    Länge des Textes oder Arrays mit: .Length
+    Sie können auch ein String statt eines Arrays nutzen
+    (Ein String ist ein Array aus Chars)
+    Erweiterung:
+    Lassen Sie den Nutzer entscheiden, welche Buchstaben gesucht werden sollen
+     */
+         static void array02() 
+         {
+            Console.WriteLine("Schreiben Sie etwas");
+            string test = Console.ReadLine(); // text Eingabe Speichern
+            int zähler = 0;
+
+            foreach (char x in test)  // für jedes Element im Text erhöhe zähler um 1, falls das Element a oder A ist
+            {
+             if (x == 'a' || x == 'A') { zähler++; }
+            }
+            Console.WriteLine(zähler);  
+         }
+     /*array03
+    Schreiben Sie ein Programm, das Duplikate aus einem Array entfernt und ein neues
+    Array ohne Duplikate erstellt.*/
+      static void array03<T>(T[] arr ) //Generische Methode (Daten typ wird erst beim Aufruf der Mthode festgestellt), weil Typ des Arrays nicht erwähnt wurde
+      {
+            T[] newVersion = new T[arr.Length]; // neuen Array mit der gleichen Länge erstellen
+
+            int Count = 0;
+
+        for(int i = 0; i < arr.Length; i++) 
+        {
+         bool vorhanden = false; // Variable um zu prüfen, ob das Element schon im neuen Array existiert   
+
+                for (int j = 0; j<Count; j++) 
+                {
+                    if (EqualityComparer<T>.Default.Equals(arr[i], newVersion[j])) // wenn das Element in beiden Arrays ist
+                    {
+                        vorhanden = true;// es gibt Wiederholung
+                        break;//fann brich die innere Schleife, weil wir eine Wiederholung haben 
+                    }
+                }
+                if (vorhanden == false) // wenn das Element einzigartig ist füge ihm das neue Array hinzu
+                {
+                    newVersion[Count] = arr[i];
+                    Count++;// Stelle bei dem neuen Array
+                }
+        }
+
+            // neues Array mit der Richtigen Länge erstellen
+            T[] noDuplikate = new T[Count]; // Count weil sie die Anzahl der geänderten Elemente bei newversion darstellt 
+
+            for (int i = 0; i < Count; i++) 
+            {
+                noDuplikate[i] = newVersion[i];
+            }
+
+            foreach (T x in noDuplikate) 
+            {
+                Console.Write(x + " ");
+            }
+      }
+
+    /*array04
+    Erstellen Sie ein Programm „Hang-Man“: Ein Wort wird in einem Array gespeichert,
+    welches der Computer zufällig generiert. Hier können sie ein Array aus Beispielwörtern
+    erstellen, woraus der Computer eine zufällige Wahl trifft. Der Nutzer gibt nun einen
+    Buchstaben ein. Nach jeder Eingabe wird der Rateerfolg angezeigt.
+    Beispiel:
+    Eingabe: a -a--
+    Eingabe: u -au-
+    Eingabe: s -aus
+    Eingabe: m maus*/
+
+
     }
 }

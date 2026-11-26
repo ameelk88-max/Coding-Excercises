@@ -1,4 +1,5 @@
 <Solution>
   <Project Path="../ArraysÜbungen/ArraysÜbungen.csproj" Id="117fda24-95da-4f50-9b55-f39038100023" />
+  <Project Path="../Hangman/Hangman.csproj" Id="7542d260-1975-4f12-ad44-f110948b8d8f" />
   <Project Path="Constructors short Excercises.csproj" />
 </Solution>
