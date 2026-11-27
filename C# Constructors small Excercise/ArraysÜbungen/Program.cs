@@ -21,14 +21,14 @@ namespace ArraysÜbungen
         public static int[] newArray;
         static void Main(string[] args)
         {
-            
-           /* int[] Zahlen = { 3,45,6,6,7,4,2,34,5,5};
-            array03(Zahlen); */
-            
+
+            /* int[] Zahlen = { 3,45,6,6,7,4,2,34,5,5};
+             array03(Zahlen); */
+
             /*int[] numbers = { 5, 4, 3, 2, 1, 9, 8, 7, 6, 0 };
             Aufgabe4C(numbers,3,4);*/
 
-            
+            array02();
         }
         
         // Methoden der Aufgabe 1
@@ -428,7 +428,6 @@ namespace ArraysÜbungen
                     Count++;// Stelle bei dem neuen Array
                 }
         }
-
             // neues Array mit der Richtigen Länge erstellen
             T[] noDuplikate = new T[Count]; // Count weil sie die Anzahl der geänderten Elemente bei newversion darstellt 
 
@@ -436,7 +435,6 @@ namespace ArraysÜbungen
             {
                 noDuplikate[i] = newVersion[i];
             }
-
             foreach (T x in noDuplikate) 
             {
                 Console.Write(x + " ");

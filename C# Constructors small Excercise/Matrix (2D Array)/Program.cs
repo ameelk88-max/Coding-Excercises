@@ -20,6 +20,7 @@
 
 
             int[,] test = MxNMatrixInitialisieren();
+            ZeigeBestimmteMxNMatrix(test);
             NxMNatrixMIt10Multiplizieren(test);
             MxNMatrixAusgeben(test);
         }
@@ -101,7 +102,6 @@
      /*Aufgabe 4:
      Schreiben Sie eine Prozedur mit dem Namen: NxMNatrixMIt10Multiplizieren, welche jedes Element der Matrix mit 10 multipliziert. Voraussetzung für den korrekten Ablauf Ihrer Prozedur ist eine existierende MxMMatrix, wie die aus Aufgabe 3.
      Für die Ausgabe verwenden Sie bitte die Prozedur: MxNMatrixAusgeben*/
-
         static void NxMNatrixMIt10Multiplizieren(int[,] a) 
         {
             for (int spalte = 0; spalte < a.GetLength(0); spalte++) //bestimmt Zeilen Position
@@ -136,6 +136,7 @@
         welche eine MxNMatrix als Argument akzeptiert. Auf der rechten Seite sehen Sie den Inhalt einer MxN-Matrix,
         welche vorher mit der Prozedur SchreibeZahlInMxNMatrix und der Zahl 8 erzeugt worden ist.
         */
+        //Teil 1
        static int[,] bb;
       static void SchreibeZahlInMxNMatrix(int[,] zahl, int a) //ersetze alle Elemente des Arrays duch a
       {
@@ -144,11 +145,26 @@
          {
             for (int zeile = 0; zeile < zahl.GetLength(0); zeile++) 
             {
-                zahl[zeile, spalte] = a;
+                bb[zeile, spalte] = a; // ersétze alle Elemente durch a
             }
          }
-            
       }
-    }
+        // Teil 2
+        static void ZeigeBestimmteMxNMatrix(int[,] matrix)
+        {
+            // Alle Zeilen durchlaufen
+            for (int i = 0; i < matrix.GetLength(0); i++)
+            {
+                // Alle Spalten durchlaufen
+                for (int j = 0; j < matrix.GetLength(1); j++)
+                {
+                    // Element ausgeben
+                    Console.Write(matrix[i, j] + " ");
+                }
 
+                // Nach jeder Zeile einen Zeilenumbruch machen
+                Console.WriteLine();
+            }
+        }
+    }
 }

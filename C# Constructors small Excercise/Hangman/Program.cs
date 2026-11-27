@@ -16,7 +16,7 @@
         {
             string[] wordsPool = {"Pizza", "Ananas", "Fußball", "Cappuccino", "Planet", "Auto"}; // Wörter aus denen der Rechner eines zufällig auswählt
             Random rnd = new Random();
-            int randomIndex = rnd.Next(0, wordsPool.Length-1);
+            int randomIndex = rnd.Next(0, wordsPool.Length-1); // zufälliges Wort auswählen
             string gesuchtesWort = wordsPool[randomIndex];
             bool gewonnen = false;
             bool rightGuess = false;
