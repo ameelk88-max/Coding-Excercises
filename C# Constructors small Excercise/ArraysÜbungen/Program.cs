@@ -357,16 +357,6 @@ namespace ArraysÜbungen
             Aufgabe4C(arr, pivotIndex+1, rechts);
         }
 
-     /*  
-     d) Die Umkehrung: Absteigend sortieren
-     Schreiben Sie Ihr Programm (die Partitionierung aus Schritt a) so um, dass das Array am Ende absteigend (von groß nach klein) sortiert ist.
-     Die Änderung: Diesmal sollen die Zahlen so aufgeteilt werden, dass alle Werte, die größer oder gleich dem Pivot-Element sind, nach links wandern, und die kleineren nach rechts.
-     e) Der finale Test der absteigenden Rekursion
-     Lassen Sie auch diese modifizierte Routine rekursiv über das Array laufen.
-     Wie lautet das finale Ergebnis auf dem Bildschirm für das Start-Array { 5, 8, 1, 3, 9, 2, 7, 4, 6 }?
-     */
-
-
      /* Programmieraufgaben
      array01
      Entwickeln Sie ein Programm, um die Namen aller Teilnehmer Ihrer Klasse über die
@@ -452,18 +442,5 @@ namespace ArraysÜbungen
                 Console.Write(x + " ");
             }
       }
-
-    /*array04
-    Erstellen Sie ein Programm „Hang-Man“: Ein Wort wird in einem Array gespeichert,
-    welches der Computer zufällig generiert. Hier können sie ein Array aus Beispielwörtern
-    erstellen, woraus der Computer eine zufällige Wahl trifft. Der Nutzer gibt nun einen
-    Buchstaben ein. Nach jeder Eingabe wird der Rateerfolg angezeigt.
-    Beispiel:
-    Eingabe: a -a--
-    Eingabe: u -au-
-    Eingabe: s -aus
-    Eingabe: m maus*/
-
-
     }
 }
