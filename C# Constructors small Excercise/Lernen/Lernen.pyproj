@@ -2,7 +2,7 @@
   <PropertyGroup>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
     <SchemaVersion>2.0</SchemaVersion>
-    <ProjectGuid>4b864fa2-2092-4320-93df-db0b5aeab36e</ProjectGuid>
+    <ProjectGuid>b03cb920-1cd3-4b59-8a11-1344a68a556c</ProjectGuid>
     <ProjectHome>.</ProjectHome>
     <StartupFile>Lernen.py</StartupFile>
     <SearchPath>
