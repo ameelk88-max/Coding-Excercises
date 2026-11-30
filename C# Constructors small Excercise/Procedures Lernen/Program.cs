@@ -8,14 +8,14 @@ namespace Procedures_Lernen
         static void Main(string[] args)
         {
             // Aufgabe 1
-            /*int[] numbers = {3,55,25,647457};
-              Aufgabe01(numbers); */
+            int[] numbers = {3,55,25,647457};
+              Aufgabe01(numbers); 
 
             // Aufgabe 2
             //Aufgabe04(2);
 
-            double num = Aufgabe08(100);
-            Console.WriteLine(num);
+          //  double num = Aufgabe08(100);
+            //Console.WriteLine(num);
         }
 
 
@@ -27,6 +27,7 @@ namespace Procedures_Lernen
             foreach (int x in array)
             {
                 Console.Write($"{x,4}-"); // Schreibe alle Elemente des Arrays und halte mindestens 4 Einheiten Abstand
+                //oder alternativer Befehl Console.Write (x.tostring().padleft(4)) 
             }
             Console.WriteLine(); // Zeilen Umbruch am Ende
         }
@@ -116,14 +117,14 @@ namespace Procedures_Lernen
         {
             Console.WriteLine(kg * 0.453592);
             return kg * 0.453592; // Umwandeln
-            
+
         }
 
         // Aufgabe 07:Schreiben sie eine Funktion, die Pfund Sterling in Euro umrechnet.
         //GBP = 1,19 EUR
-        static double Aufgabe07(double GBP)
+        static decimal Aufgabe07(decimal pfund) // decimal bei Geld benutzen
         {
-            return GBP * 1.19;
+            return pfund * 1.19m; // m  Notiz :für Decimal Zahlen Wichtig
         }
 
         // Aufgabe 08: Schreiben sie eine Funktion, die Fahrenheit in Celsius umrechnet.
@@ -141,7 +142,7 @@ namespace Procedures_Lernen
 
         static double Aufgabe09(double celsius)
         {
-            return celsius / ((double)5 / (double)9) + (double)32;
+            return celsius * 9 / 5 + 32;
         }
 
         // Schreiben sie eine Prozedur, die einen Wert, Wechselkurs und Name der Zielwährung entgegennimmt
@@ -155,7 +156,7 @@ namespace Procedures_Lernen
 
         //Schreiben sie eine Funktion, die über die Größe und das Gewicht den BMI berechnet.
         //BMI = Gewicht (in kg) / Größe (in m) ²
-       
+
         static double Aufgabe11(double gewicht, double größe)
         {
             return gewicht / größe;
@@ -173,7 +174,7 @@ namespace Procedures_Lernen
         //Schreiben sie eine Funktion, die einen Array von Strings entgegennimmt und
         //einen zufälligen Wert aus dem Array ausgibt
 
-        static string Aufgabe13(string[] array) 
+        static string Aufgabe13(string[] array)
         {
             int index = Random.Shared.Next(0, array.Length);
             Console.WriteLine(array[index]);
@@ -183,7 +184,7 @@ namespace Procedures_Lernen
         //Schreiben sie einen Namensgenerator, einer Prozedur, die aus einer Liste von Vornamen zufällig einen auswählt und aus
         //einer Nachnamensliste einen zufälligen auswählt und sie auf der Konsole ausgibt.
 
-        static void Aufgabe14(List<string> names) 
+        static void Aufgabe14(List<string> names)
         {
             int index = Random.Shared.Next(0, names.Count);
             Console.WriteLine(names[index]);
