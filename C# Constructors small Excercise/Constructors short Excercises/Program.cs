@@ -16,7 +16,6 @@
             Brand = a;
             Year = b;
         }
-
     }
 
     /*   Task 2, medium: Create a class called "BankAccount" with Owner and Balance. Write two constructors: 
