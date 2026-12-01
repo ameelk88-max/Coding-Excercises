@@ -3,9 +3,9 @@ using System.Threading.Channels;
 
 namespace Enum_Struct
 {
-    internal class Program
+    internal class EnumAufgaben
     {
-        
+       
 
         static void Main(string[] args)
         {
@@ -26,6 +26,10 @@ namespace Enum_Struct
 
             //5. Richtungen in einem Spiel
             Console.WriteLine(mainCharakter);
+
+            Struct_Aufgaben obj = new Struct_Aufgaben(); // Referenz um die Methode der Klasse Struct_Aufgaben ausführen können
+
+
         }
 
         //1. Wochentage-Enum
