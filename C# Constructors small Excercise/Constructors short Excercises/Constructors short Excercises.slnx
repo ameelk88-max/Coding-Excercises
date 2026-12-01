@@ -1,5 +1,6 @@
 <Solution>
   <Project Path="../ArraysÜbungen/ArraysÜbungen.csproj" Id="117fda24-95da-4f50-9b55-f39038100023" />
+  <Project Path="../Enum-Struct/Enum-Struct.csproj" Id="58b14dd0-2e0b-4046-88df-1181dcb9091f" />
   <Project Path="../Hangman/Hangman.csproj" Id="7542d260-1975-4f12-ad44-f110948b8d8f" />
   <Project Path="../Matrix (2D Array)/Matrix (2D Array).csproj" Id="402fc88f-691c-43e6-a1f8-3e0bac5d4b26" />
   <Project Path="../Procedures Lernen/Procedures Lernen.csproj" Id="bb44e68f-100d-43eb-9bc5-9f76bce97da4" />
