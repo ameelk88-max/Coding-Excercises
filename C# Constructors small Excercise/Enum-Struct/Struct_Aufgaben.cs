@@ -30,7 +30,7 @@ namespace Enum_Struct
     date.Jahr = 2019;
     */
         public enum Monat { Jan, Feb, Mar, Apr, Mai, Jun, Jul, Aug, Sep, Okt, Nov, Dez }
-        // enum Tag {Eins = 1,Zwei= 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 ,13 ,14 ,15 ,16 ,17 ,18 ,19 ,20 ,21 ,22 ,23 ,24 ,25 ,26 ,27 ,28 ,29 ,30 ,31 }
+        
         int Jahr;
         public struct Datum
         {
