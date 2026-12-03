@@ -1,10 +1,12 @@
-﻿namespace Consolemuster_1
+﻿using System.ComponentModel.Design;
+
+namespace Consolemuster_1
 {
     internal class Program
     {
         static void Main(string[] args)
         {
-            Pyramide();
+            Aufgabe05();
         }
         //1.Das Plus / Kreuz im Rechteck
         //Ziel: Erstelle ein Rechteck (z. B. 11x11 Zeichen) aus Punkten (.). Genau in der mittleren Zeile und in der mittleren Spalte soll
@@ -68,12 +70,67 @@
             {
                 for (int j = 0; j < 15; j++)
                 {
-                    if( j == 15/2-i || j == 15 / 2 + i)  // 15/2 ist mittel Punkt. In jeder Zeile entfernt sich dieser Punkt 1 Einheit.
+                    if (i == 7) { Console.Write("#"); } // Für Letzte Zeile weil da überall '#' geben soll
+                    else if (j == 15 / 2 - i || j == 15 / 2 + i)  // 15/2 ist mittel Punkt. In jeder Zeile entfernt sich dieser Punkt 1 Einheit.
                     {
                         Console.Write("#");
                     }
-                    else if (j < 15/2-i || j<15/2+i){ Console.Write("*"); }
-                    
+                    else if (j < 15 / 2 - i || j > 15 / 2 + i) { Console.Write("*"); }
+                    else Console.Write(" "); // wichtig wenn die Ziffer zwischen  j == 15/2-i und  j == 15 / 2 + i mach Leerzeichen
+
+                }
+                Console.WriteLine();
+            }
+
+        }
+        //4.  Der umlaufende Rahmen (Das Schachbrett-Muster)
+        //Ziel: Erstelle ein Rechteck (z. B. 10x10). Die äußeren Ränder bestehen komplett aus Rauten (#). Das Innere des Rechtecks soll
+        //ein abwechselndes Schachbrettmuster aus Nullen (0) und Einsern (1) enthalten.Hinweis: Prüfe zuerst, ob du dich auf einem Rand
+        //befindest (y == 0, x == 0, etc.). Wenn nicht, nutze den Modulo-Operator (%), um das Schachbrettmuster zu erzeugen.
+        static bool isOne = true; // bekomme ich 1 oder 0
+        static void Schachbrett()
+        {
+            for (int i = 0; i < 10; i++)
+            {
+                for (int j = 0; j < 10; j++)
+                {
+                    if (i == 0 || i == 9 || j == 0 || j == 9) // Rand zeichnen
+                    {
+                        Console.Write("#");
+                    }
+                    else // mit 0 und 1 ausfüllen
+                    {
+                        if (isOne)
+                        {
+                            Console.Write(1);
+                        }
+                        else { Console.Write(0); }
+                        isOne = !isOne; // ändern um 1,0,1,0 in Folge zu haben
+                    }
+
+                }
+                isOne = !isOne; //  Zeilenwechsel: Die nächste Zeile beginnt mit dem anderen Wert als die vorherige. Weil in Schach Weiß,Schwarz,Weiß ....
+                Console.WriteLine();
+            }
+
+        }
+        //5.  Der Zielscheiben-Kreis (Expertenmodus)
+        //Ziel: Erstelle ein Quadrat (z. B. 15x15). Zeichne in die Mitte einen Kreis aus O-Zeichen (O).
+        static void Aufgabe05()
+        {
+            for (int i = 0; i < 15; i++)
+            {
+                for (int j = 0; j < 15; j++) 
+                {
+                    if (i == 0 || i == 14 || j == 0 || j == 14) // Quadrat zeichnen
+                    {
+                        Console.Write('.');
+                    }
+                    // Linker und rechter Rand des Kreises zeichnen
+                    else if (i >= 15 / 2 - 1 && i <= 15 / 2 + 1 && j == 15/2+3|| j == 15/2 -3 && i >= 15 / 2 - 1 && i <= 15 / 2 + 1) 
+                    { Console.Write("O"); } 
+                    //else if () { Console.Write("O"); }
+                    else Console.Write(' ');
                 }
                 Console.WriteLine();
             }
@@ -81,8 +138,3 @@
         }
     }
 }
-//4.  Der umlaufende Rahmen (Das Schachbrett-Muster)
-//Ziel: Erstelle ein Rechteck (z. B. 10x10). Die äußeren Ränder bestehen komplett aus Rauten (#). Das Innere des Rechtecks soll ein abwechselndes Schachbrettmuster aus Nullen (0) und Einsern (1) enthalten.
-//Hinweis: Prüfe zuerst, ob du dich auf einem Rand befindest (y == 0, x == 0, etc.). Wenn nicht, nutze den Modulo-Operator (%), um das Schachbrettmuster zu erzeugen.
-//5.  Der Zielscheiben-Kreis (Expertenmodus)
-//Ziel: Erstelle ein Quadrat (z. B. 15x15). Zeichne in die Mitte einen Kreis aus O-Zeichen (O).
