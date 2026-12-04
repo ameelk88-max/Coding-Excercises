@@ -1,4 +1,5 @@
-﻿using System.ComponentModel.Design;
+﻿using ConsolemusterAufgaben;
+using System.ComponentModel.Design;
 
 namespace Consolemuster_1
 {
@@ -6,7 +7,7 @@ namespace Consolemuster_1
     {
         static void Main(string[] args)
         {
-            Aufgabe05();
+            Consolemuster_2.Muster02a();
         }
         //1.Das Plus / Kreuz im Rechteck
         //Ziel: Erstelle ein Rechteck (z. B. 11x11 Zeichen) aus Punkten (.). Genau in der mittleren Zeile und in der mittleren Spalte soll
