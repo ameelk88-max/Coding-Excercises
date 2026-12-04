@@ -99,11 +99,42 @@ namespace ConsolemusterAufgaben
         // Hinweis: Console.ForegroundColor = ConsoleColor.White;
         //Uses crt; TextColor(red); (PASCAL)
 
-        public static void Muster02a() 
+        public static void Muster02a()
         {
-          
-        
-        
+            Console.WriteLine(" _  _  _  _  _  _  ");
+            int mitteX = 9 / 2; // die mittlere Zeile
+            for (int x = 0; x < 9; x++) // für jede Zeile
+            {
+                // Entfernung von der mittleren Zeile berechnen
+                int abstand = Math.Abs(mitteX - x); // Math Abs gibt immer posive Zahlen, dadurch habe ich jetzt immer den Abstand
+                for (int y = 0; y < 6; y++) // für jede Spalte
+                {
+                    if (y > abstand && abstand == 4) // bei ersten und letzten Spalten muss letzter Feld leer sein
+                    {
+                        Console.BackgroundColor = ConsoleColor.Black;
+                        Console.Write("|_|");
+                    }
+                    else if (y+1 > abstand) // jede höher die entfernung zur mitteleren Zeile, desto wenige rote Felder gibt es
+                    {
+                        Console.BackgroundColor = ConsoleColor.Red;
+                        Console.Write("|_|");
+                    }
+                    else if (x == mitteX) // Färbe die mittlere Zeile mit Rot
+                    {
+                        Console.BackgroundColor = ConsoleColor.Red;
+                        Console.Write("|_|");
+                    }
+                    else
+                    {
+                        Console.BackgroundColor = ConsoleColor.Black;
+                        Console.Write("|_|");
+                    }
+                }
+                Console.BackgroundColor = ConsoleColor.Black;
+                Console.WriteLine();
+            }
+
+
         }
     }
 
