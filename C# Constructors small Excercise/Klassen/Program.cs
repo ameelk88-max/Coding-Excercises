@@ -1,6 +1,9 @@
-﻿using Microsoft.VisualBasic;
+﻿using Klassen_Basics;
+using Microsoft.VisualBasic;
+using System.Numerics;
 using System.Runtime.ConstrainedExecution;
 using System.Xml.Linq;
+using static Klassen_Basics.PunkteKonto;
 using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace Klassen
@@ -30,6 +33,84 @@ namespace Klassen
             uhr02.SetzeZeit(23, 59);
             uhr02.Tick();
             uhr02.ZeigeZeit();
+
+            // Aufgabe Mensch
+            Mensch Amil = new Mensch("Amil",true,186,88, 27);
+            Amil.Vorstellen();
+            Amil.Bewegung(new Vector2(3, 4));
+
+           
+            // Aufgabe PunkteKonto
+            PunkteKonto[] konten = new PunkteKonto[4]; // Array mit Punktekonten erstellen und ausfüllen
+            for (int i = 0; i < konten.Length; i++) 
+            {
+                konten[i] = new PunkteKonto();                            
+            }
+            Random rnd = new Random();
+            while (true) // PunkteKonten mit zufälligen Verkehrssünden aussfüllen
+            {
+               
+                int index = rnd.Next(0,konten.Length); // Zufälligen index, um Zugriff auf zufällige Konten zu bekommen
+                int strafe = rnd.Next(1, 3); // wenn 1 dann LeichterVerstoß(). wenn 2 dann Schweres Delikt 
+
+                if (strafe == 1) 
+                {
+                    konten[index].LiechterVerstoß();
+                }
+                else if (strafe == 2) 
+                {
+                    konten[index].SchweresDelikt();
+                }
+
+                int[] mussAbgeben = new int[konten.Length];  //Zum überprüfen ob alle den Führerschein abgeben müssen für jedes 1 heißt, er muss den Führerschein abgeben
+                for (int i = 0; i < konten.Length; i++) 
+                {
+                    konten[i].StrafePrüfen(); // die bool mussFührerscheinAbgeben wird gechekt
+                    if (konten[i].mussFührerscheinAbgeben == true) 
+                    {
+                        mussAbgeben[i] = 1;
+                    }
+                
+                }
+                if (mussAbgeben.Sum()== 4) // wenn alle konten den Führerschein abgeben müssen hat man vier Mal 1 => 1*4 = 4
+                {
+                    break;
+                }
+
+            }
+            // Aufgabe Warenhaus
+            // Testen der Methoden
+            WarenHaus reference = new WarenHaus("IKEA", 35,560);
+            reference.Info();
+            reference.Kauf();
+            reference.Verkauf();
+            reference.Info();
+
+            WarenHaus[] warenhäuse = new WarenHaus[3]; // array erstellen 
+            for (int i = 0; i< warenhäuse.Length; i++)  // Array mit Objektenn ausfüllen
+            {
+                warenhäuse[i] = new WarenHaus("etwas", 20,300);
+            }
+            for (int i = 0; i<100; i++)
+            {
+
+                int temp = rnd.Next(0, 2); // if 1 Kauf, if 0 Verkauf
+                int index = rnd.Next(0, warenhäuse.Length);
+                if (temp == 0) 
+                {
+                    warenhäuse[index].Verkauf();                                                
+                }
+                else if (temp == 1) 
+                {
+                    warenhäuse[index].Kauf();                                
+                }
+            }
+            foreach (WarenHaus x in warenhäuse) 
+            {
+                x.Info();
+            
+            }
+
         }
     }
 
@@ -79,13 +160,18 @@ namespace Klassen
     //a) Implementieren Sie die Klasse in C#. Erzeugen Sie anschließend im Hauptprogramm
     //mindestens ein TV-Objekt und testen Sie alle Funktionalitäten.
     //b) Erweitern Sie die Klasse, so dass die Lautstärke nur zwischen 0 und 100 liegen kann.
-    //c) Erweitern Sie die Klasse, so dass ein Fernseh - Programm eingestellt werden kann.Wie könnte
-    //ein solches Feature implementiert werden? Versuchen Sie eine Umsetzung...
-
+  
+    enum Sender 
+    {
+     ARD =1,
+     ZDF,
+     WDR    
+    }
     class TV
     {
         bool switchedOn;
         float volume = 50;
+        Sender sender;
 
         public void RaiseVolume()
         {
@@ -121,11 +207,11 @@ namespace Klassen
         {
             if (switchedOn)
             {
-                Console.WriteLine($"Der Fernseher ist angeschaltet\nLautstärker = {volume:F2}");
+                Console.WriteLine($"Der Fernseher ist angeschaltet\nSender: {sender } Lautstärker: {volume}");
             }
-
-
+            else Console.WriteLine($"Der Fernseher ist ausgeschaltet\nSender: {sender} Lautstärker: {volume}");
         }
+       
     }
 
     // Aufgabe Uhr
@@ -149,7 +235,7 @@ namespace Klassen
     //Schlummern() – Verschiebt die Weckzeit um 5 Minuten nach hinten.
     //Testen Sie den Wecker, indem Sie in der Main()-Methode die Uhr auf 06:55 stellen, den Wecker auf 07:00 stellen und die Uhr in einer Schleife 20 Minuten lang ticken lassen. Rufen Sie beim ersten Klingeln einmal Schlummern() auf. Wann klingelt es das zweite Mal?
 
-    public struct Wecker 
+    public struct Wecker
     {
         public int weckStunden;
         public int weckMinuten;
@@ -161,15 +247,20 @@ namespace Klassen
         private int stunde;
         private int min;
         Wecker wecker = new Wecker();
-        
+
         public void SetzeZeit(int stunde, int min)
         {
+
+
+
+
+
             try
             {
                 if (stunde < 0 || stunde >= 24 || min < 0 || min >= 60) // Fehler fangen
                 {
-                    throw new Exception("Error: Ungültige Eingaben. Die Zahlen müssen zwischen 0 und 60 sein"); 
-                    
+                    throw new Exception("Error: Ungültige Eingaben. Die Zahlen müssen zwischen 0 und 60 sein");
+
                 }
                 this.stunde = stunde;
                 this.min = min;
@@ -198,12 +289,13 @@ namespace Klassen
                 }
             }
         }
-        public void Vorstellen(int min) 
+        public void Vorstellen(int min)
         {
 
             min += min;
             try
-            { if (min > 60) { throw new Exception("Error: Minuten können nicht mehr als 60 betragen "); }
+            {
+                if (min > 60) { throw new Exception("Error: Minuten können nicht mehr als 60 betragen "); }
                 if (min == 60)  // Min auf 0 zurücksetzen und Stunde um 1 erhöhen wenn min gleich 60 ist 
                 {
                     min = 0;
@@ -217,67 +309,66 @@ namespace Klassen
             catch { }
         }
 
-        public void StelleWecker(int stunden, int minuten) 
+        public void StelleWecker(int stunden, int minuten)
         {
             wecker.weckStunden = stunden;
             wecker.weckMinuten = minuten;
             wecker.weckerAktiv = true;
-      
-        
+
+
         }
     }
 
-//  Aufgabe Fahrrad
-//Sie sollen die Klasse Fahrrad erstellen.
-//Die Klasse soll folgende Attribute haben:
-//farbe – Speichert die Farbe des Fahrrads
-//groesse – Speichert die Rahmengröße in Zoll
-//geschwindigkeit – Speichert die momentane Geschwindigkeit in km/h
-//Folgende Operationen soll die Klasse zur Verfügung stellen:
-//TrittSchneller() – Erhöht die Geschwindigkeit um 5 km/h.Gibt eine Meldung auf der Konsole aus.
-//Bremse() – Verringert die Geschwindigkeit um 5 km/h.Gibt eine Meldung auf der Konsole aus.
-//Anhalten() – Setzt die Geschwindigkeit auf 0.
-//GetInfo() – Gibt Informationen über das Fahrrad auf der Konsole aus: "Das rote Fahrrad (28 Zoll) fährt mit 15.0 km/h." bzw. "Das rote Fahrrad (28 Zoll) steht."
-//a) Implementieren Sie die Klasse in C#. Erzeugen Sie anschließend im Hauptprogramm mindestens zwei Fahrrad-Objekte mit unterschiedlicher Farbe und Größe und testen Sie alle Funktionalitäten.
-//b) Erweitern Sie die Klasse, so dass die Geschwindigkeit nie unter 0 km/h fallen kann und eine Höchstgeschwindigkeit nicht überschreitet.Die Höchstgeschwindigkeit soll ein eigenes Attribut sein, das beim Erzeugen des Objekts festgelegt wird (z.B.Kinderrad 15 km/h, Rennrad 60 km/h).
-//c) Erweitern Sie die Klasse, so dass das Fahrrad Gänge hat(1 bis 7) und mit HochSchalten() und RunterSchalten() geschaltet werden kann.In einem höheren Gang soll TrittSchneller() die Geschwindigkeit stärker erhöhen.Wie könnte ein solches Feature implementiert werden? Versuchen Sie eine Umsetzung...
+    //  Aufgabe Fahrrad
+    //Sie sollen die Klasse Fahrrad erstellen.
+    //Die Klasse soll folgende Attribute haben:
+    //farbe – Speichert die Farbe des Fahrrads
+    //groesse – Speichert die Rahmengröße in Zoll
+    //geschwindigkeit – Speichert die momentane Geschwindigkeit in km/h
+    //Folgende Operationen soll die Klasse zur Verfügung stellen:
+    //TrittSchneller() – Erhöht die Geschwindigkeit um 5 km/h.Gibt eine Meldung auf der Konsole aus.
+    //Bremse() – Verringert die Geschwindigkeit um 5 km/h.Gibt eine Meldung auf der Konsole aus.
+    //Anhalten() – Setzt die Geschwindigkeit auf 0.
+    //GetInfo() – Gibt Informationen über das Fahrrad auf der Konsole aus: "Das rote Fahrrad (28 Zoll) fährt mit 15.0 km/h." bzw. "Das rote Fahrrad (28 Zoll) steht."
+    //a) Implementieren Sie die Klasse in C#. Erzeugen Sie anschließend im Hauptprogramm mindestens zwei Fahrrad-Objekte mit unterschiedlicher Farbe und Größe und testen Sie alle Funktionalitäten.
+    //b) Erweitern Sie die Klasse, so dass die Geschwindigkeit nie unter 0 km/h fallen kann und eine Höchstgeschwindigkeit nicht überschreitet.Die Höchstgeschwindigkeit soll ein eigenes Attribut sein, das beim Erzeugen des Objekts festgelegt wird (z.B.Kinderrad 15 km/h, Rennrad 60 km/h).
+    //c) Erweitern Sie die Klasse, so dass das Fahrrad Gänge hat(1 bis 7) und mit HochSchalten() und RunterSchalten() geschaltet werden kann.In einem höheren Gang soll TrittSchneller() die Geschwindigkeit stärker erhöhen.Wie könnte ein solches Feature implementiert werden? Versuchen Sie eine Umsetzung...
 
-    class Fahrrad 
+    class Fahrrad
     {
         string farbe = "blau";
         float größe = 4;
         float geschwindigkeit = 5; // in km/h
         float maxSpeed;
-        public void Trittschneller() 
-        {if (geschwindigkeit +5 > maxSpeed) { geschwindigkeit = maxSpeed; return; }
+        public void Trittschneller()
+        {
+            if (geschwindigkeit + 5 > maxSpeed) { geschwindigkeit = maxSpeed; return; }
             geschwindigkeit += 5;
-            Console.WriteLine("Geschwindigkeit ist um 5 gestiegen.\nAktuelle Geschwindingkeit: " + geschwindigkeit+"km/h");
+            Console.WriteLine("Geschwindigkeit ist um 5 gestiegen.\nAktuelle Geschwindingkeit: " + geschwindigkeit + "km/h");
         }
 
-        public void Bremsen() 
+        public void Bremsen()
         {
             if (geschwindigkeit - 5 < 0) { geschwindigkeit = 0; return; } // damit keine negative Geschwindigkeit entsteht
             geschwindigkeit -= 5;
             Console.WriteLine("Geschwindigkeit ist um 5 gesunken.\nAktuelle Geschwindingkeit: " + geschwindigkeit + "km/h");
         }
-        public void Anhalten() 
+        public void Anhalten()
         {
             geschwindigkeit = 0;
-        
+
         }
-        public void GetInfo() 
+        public void GetInfo()
         {
             Console.WriteLine($"Das {farbe} Fahrrad ({größe}) fährt mit {geschwindigkeit} km/h");
-        
-        
-        
+
+
+
         }
-     public Fahrrad(float höchstGeschwindingkeit) // Konstruktor
+        public Fahrrad(float höchstGeschwindingkeit) // Konstruktor
         {
             this.maxSpeed = höchstGeschwindingkeit; // Grenze der Geschwindigkeit ( Max speed)
         }
-    
-    
     }
 
 }
