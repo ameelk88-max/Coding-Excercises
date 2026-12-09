@@ -163,12 +163,12 @@ namespace ConsolemusterAufgaben
                         Console.BackgroundColor = ConsoleColor.Blue;
                         Console.Write("|_|");
                     }
-                    else if (i >= untereGrenze  && i < obereGrenze) // je mehr man sich von der Spalte 4 (ausgangSpalte), desto weniger (-2) Farben bekommt er je Spalte
+                    else if (i >= untereGrenze && i < obereGrenze) // je mehr man sich von der Spalte 4 (ausgangSpalte), desto weniger (-2) Farben bekommt er je Spalte
                     {
                         Console.BackgroundColor = ConsoleColor.Blue;
                         Console.Write("|_|");
                     }
-                    
+
                     else Console.Write("|_|"); // 
                     Console.BackgroundColor = ConsoleColor.Black; // Farbe zurücksetzen am Ende
                 }
@@ -176,6 +176,70 @@ namespace ConsolemusterAufgaben
                 Console.WriteLine();
             }
         }
+
+        public static void Muster3a()
+        {
+            Console.WriteLine(" _  _  _  _  _  _  ");
+            for (int i = 0; i < 10; i++)
+            {
+                //int rozZähler = i - j * 2;
+                for (int j = 0; j < 6; j++)
+                {
+
+                    if (i >= j && i < 5 && j < 4)  // erste Hälfte des blauen Dreiecks
+                    {
+                        Console.BackgroundColor = ConsoleColor.Blue;
+                        Console.Write("|_|");
+                    }
+                    else if (j >= i && i <= 4)
+                    {
+                        Console.BackgroundColor = ConsoleColor.White; // das weiße obere Teil
+                        Console.Write("|_|");
+                    }
+                    else if (j >= 9 - i)
+                    {
+                        Console.BackgroundColor = ConsoleColor.Red; // das  rote untere Teil
+                        Console.Write("|_|");
+                    }
+                    else
+                    {
+                        Console.BackgroundColor = ConsoleColor.Blue; // Zweite Hälfte des Dreiecks
+                        Console.Write("|_|");
+                    }
+
+                    Console.BackgroundColor = ConsoleColor.Black;
+                }
+                Console.WriteLine();
+            }
+        }
+        public static void Muster3b() // C Zeichnen
+        {
+            for (int i = 0; i < 9; i++)
+            {
+                for (int j = 0; j < 6; j++)
+                {
+                    if (j == 0 || i==0|| i ==8) // Rände Zeichnen
+                    {
+                        Console.BackgroundColor = ConsoleColor.Red;
+                        Console.Write("   ");
+                    }
+                    else if ((i <=2 || i >= 6) && j <=2)  // 2,3 Spalte Zeichnen
+                    {
+                        Console.BackgroundColor = ConsoleColor.Red;
+                        Console.Write("   ");
+                    }
+                    else // der Rest ist weiß
+                    {
+                        Console.BackgroundColor = ConsoleColor.White;
+                        Console.Write("   ");
+                    }
+
+                }
+                Console.WriteLine();
+                Console.BackgroundColor = ConsoleColor.Black;
+            }
+        }
+
     }
 }
 
