@@ -136,7 +136,7 @@ namespace ConsolemusterAufgaben
 
 
         }
-        
+
         public static void Muster02b()
         {
             int ausgangSpalte = 4;
@@ -146,37 +146,36 @@ namespace ConsolemusterAufgaben
             Console.WriteLine(" _  _  _  _  _  _  ");
             for (int i = 0; i < 9; i++)
             {
-                
+
                 for (int j = 0; j < 6; j++)
                 {
                     int abstand = Math.Abs(ausgangSpalte - j); // Abstand zum Ausgangspunkt berechnen.
                     Console.Write(abstand);
                     untereGrenze = abstand * 2;
-                    obereGrenze = 9 -  abstand * 2; // Die Anzahl der Zeilen ist 9 
-                    if (j == 4)
+                    obereGrenze = 9 - abstand * 2; // Die Anzahl der Zeilen ist 9 
+                    if (j == 0 || j == 1)  // die ersten zwei Spalten sind ohne Farbe
                     {
-                        Console.BackgroundColor = ConsoleColor.Blue;
-                        Console.Write("|_|"); 
+                        Console.BackgroundColor = ConsoleColor.Black;
+                        Console.Write("|_|");
                     }
-                    else if ( !(i< untereGrenze  && abstand == 1 || abstand == 2 && i < untereGrenze)) 
+                    else if (j == ausgangSpalte) // vierte Spalte ist Gefärbt
                     {
                         Console.BackgroundColor = ConsoleColor.Blue;
                         Console.Write("|_|");
                     }
-
-                    else Console.Write("|_|");
+                    else if (i >= untereGrenze  && i < obereGrenze) // je mehr man sich von der Spalte 4 (ausgangSpalte), desto weniger (-2) Farben bekommt er je Spalte
+                    {
+                        Console.BackgroundColor = ConsoleColor.Blue;
+                        Console.Write("|_|");
+                    }
+                    
+                    else Console.Write("|_|"); // 
                     Console.BackgroundColor = ConsoleColor.Black; // Farbe zurücksetzen am Ende
                 }
-                Console.BackgroundColor = ConsoleColor.Black;
+                Console.BackgroundColor = ConsoleColor.Black; // Farbe zurücksetzen
                 Console.WriteLine();
             }
-
-
-
-
         }
     }
-
-
 }
 
