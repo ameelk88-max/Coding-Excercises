@@ -218,12 +218,12 @@ namespace ConsolemusterAufgaben
             {
                 for (int j = 0; j < 6; j++)
                 {
-                    if (j == 0 || i==0|| i ==8) // Rände Zeichnen
+                    if (j == 0 || i == 0 || i == 8) // Rände Zeichnen
                     {
                         Console.BackgroundColor = ConsoleColor.Red;
                         Console.Write("   ");
                     }
-                    else if ((i <=2 || i >= 6) && j <=2)  // 2,3 Spalte Zeichnen
+                    else if ((i <= 2 || i >= 6) && j <= 2)  // 2,3 Spalte Zeichnen
                     {
                         Console.BackgroundColor = ConsoleColor.Red;
                         Console.Write("   ");
@@ -233,13 +233,69 @@ namespace ConsolemusterAufgaben
                         Console.BackgroundColor = ConsoleColor.White;
                         Console.Write("   ");
                     }
-
                 }
                 Console.WriteLine();
                 Console.BackgroundColor = ConsoleColor.Black;
             }
         }
 
+        public static void Muster4() //Großbritanien Flagge
+        { 
+        int zahlX = 0; // X Achse Zahlen kennzeichnen
+        int zahlY = 0; // Y Achse Zahlen kennzeichnen
+
+            Console.Write("  .");
+            for (int x = 0; x < 15; x++)  // y Koordinaten zeichnen
+            {
+
+                Console.Write( " " + zahlY +" ");
+                zahlY++;
+            }
+            Console.WriteLine("                  ");
+            Console.WriteLine();
+            for (int x = 0; x < 14; x++)
+            {
+               
+                Console.Write($"{zahlX,2} ");
+                zahlX++;
+                for (int y = 0; y < 15; y++)
+                {
+                    if ((y == x+1&& y!=6 && y!=8) || (y== 13-x && y!=0 && y!=8&& y!= 6) ) // Von Oben Links nach Unten Rechts rote Diagonale zeichnen
+                    {
+                        Console.BackgroundColor = ConsoleColor.Red;
+                        Console.Write("|_|");
+                    }
+                    else if ((x> y && x<5) || (y <= 11-x && x>7&&x<12)) // Die Linken baluen Formen gezeichnet
+                    {
+                        Console.BackgroundColor = ConsoleColor.Blue;
+                        Console.Write("|_|");
+                    }
+                   
+                    else if ((y> x+2 && y<6) || (14-y> x+2 && 14 - y < 6)  ) // Bedingung + seine Spiegelung
+                    {
+                        Console.BackgroundColor = ConsoleColor.Blue;
+                        Console.Write("|_|");
+                    }
+                    /*else if ((13 -y> x+2 && 13-y<6)) // gespiegelte Bedingung 
+                    {
+                        Console.BackgroundColor = ConsoleColor.Blue;
+                        Console.Write("|_|");
+                    }*/
+                    else if (x==6 || y== 7) // Zeichne die roten mittleren Hauptlinien
+                    {
+                        Console.BackgroundColor = ConsoleColor.Red;
+                        Console.Write("|_|");
+                    }
+                    else 
+                    {
+                        Console.BackgroundColor = ConsoleColor.Black;
+                        Console.Write("|_|");
+                    }
+                }
+                Console.BackgroundColor = ConsoleColor.Black;
+                Console.WriteLine();        
+            }
+        }
     }
 }
 

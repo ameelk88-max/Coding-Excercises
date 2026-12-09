@@ -7,7 +7,7 @@ namespace Consolemuster_1
     {
         static void Main(string[] args)
         {
-            Consolemuster_2.Muster3b();
+            Consolemuster_2.Muster4();
         }
         //1.Das Plus / Kreuz im Rechteck
         //Ziel: Erstelle ein Rechteck (z. B. 11x11 Zeichen) aus Punkten (.). Genau in der mittleren Zeile und in der mittleren Spalte soll
