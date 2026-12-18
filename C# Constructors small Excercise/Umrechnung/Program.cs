@@ -181,18 +181,8 @@
                     default:
                         Console.WriteLine("Ungültige Eingabe. Versuche es Nochmal \n");
                         break;
-
                 }
-
-
-
-
-
-
-
             }
-
-
         }
     }
 }

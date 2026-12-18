@@ -8,10 +8,10 @@
 
     internal class Car // create class and put variable inside
     {
-       public string Brand { get; set; } // make variables public not static so each object made from this class has it's own variables
-       public int Year  { get; set; }
+        public string Brand { get; set; } // make variables public not static so each object made from this class has it's own variables
+        public int Year { get; set; }
 
-        public Car (string a, int b ) // create Constructor and add parameters so when I create objects from this class they chagne the value of their variables
+        public Car(string a, int b) // create Constructor and add parameters so when I create objects from this class they chagne the value of their variables
         {
             Brand = a;
             Year = b;
@@ -21,73 +21,39 @@
     /*   Task 2, medium: Create a class called "BankAccount" with Owner and Balance. Write two constructors: 
     one that takes both values, and one that takes only the owner and sets the balance to zero. The second 
     one should call the first one using "this".   Schwierigkeit: mittel    */
-    class BankAccount 
+    class BankAccount
     {
-        public string Owner {  get; set; }
+        public string Owner { get; set; }
         public double Balance { get; set; }
 
-        public BankAccount (string owner, double balance) // first Constructor
+        public BankAccount(string owner, double balance) // first Constructor
         {
             // change the value of variables so each object has it's uniqe values
-         Owner = owner; 
-         Balance = balance;
+            Owner = owner;
+            Balance = balance;
         }
+        public BankAccount(string owner) : this(owner, 0) { }  // Second costructor this will find alone the suitable Constructor I wrote before
+
+    }
 
         public BankAccount(string owner) : this (owner, 0) // "this" will use the last constructor and gives it owner string and 0 as parameters, because it has exactly same number of parameters  
         {
             
         }
 
-    }
 
-    /* Exercise 4, difficult: hard. Create a class "BankAccount2" with Id, Owner and Balance.
-     *
-     * 1. The Id is assigned automatically: the first account gets 1, the next gets 2, and so on.
-     *    (Hint: static counter).
-     *
-     * 2. There are three constructors that call each other using this(...):
-     *    - BankAccount(string owner)                      -> Starting balance 0
-     *    - BankAccount(string owner, double startBalance) -> The main constructor
-     *    - BankAccount(BankAccount other)                 -> Copy constructor
-     *
-     * 3. The main constructor checks: Owner must not be empty and the
-     *    starting balance must not be negative. Otherwise, an exception is thrown.
-     *
-     * 4. The copy gets a NEW Id, but the same Owner and the same Balance.
-     * */
-    class BankAccount2
+    class Student
     {
-        // write Variables
-        static int nextId; // speichert Fortschritt
-        public int id;
-        public string Owner;
-        public double Balance;
+        public string Name { get; set; }
+        public List<int> GradesList { get; set; }
 
-        public BankAccount2(string owner)
+        public Student(string name, List<int> gradesList)// make Constructor
         {
-            if (string.IsNullOrWhiteSpace(owner))
-            {
-                throw new ArgumentException("Wrong values");
-            }
-
-            id = ++nextId; // static nextID will save the new value with +1 so no 2 ids have the same value
-            Owner = owner;
+            if (Name == null) { throw new ArgumentException("nostudent's name not found"); } // if no student was found throw error
+            Name = name;
+            GradesList = new List<int>(gradesList);
         }
 
-        public BankAccount2(string owner, double startBalance) : this(owner)
-        {
-            if (startBalance < 0)
-            {
-                throw new ArgumentException("Wrong values");
-            }
-
-            Balance = startBalance; // change only this because the last Constructor will change the owner
-        }
-
-        public BankAccount2(BankAccount2 other) : this(other.Owner, other.Balance) // get the values of the Object that you put as parameter
-        {
-
-        }
     }
 
 
@@ -97,18 +63,76 @@
         static void Main(string[] args)
         {
             // make object from class Car and write it in Console
-            Car car1 = new Car("BMW",2020);
-            Console.WriteLine("Car1 informations:\n" +"Brand: " +car1.Brand + "\nYear: " +car1.Year);
+            Car car1 = new Car("BMW", 2020);
+            Console.WriteLine("Car1 informations:\n" + "Brand: " + car1.Brand + "\nYear: " + car1.Year);
 
             // second task
             BankAccount account = new BankAccount("Olivar");
-            Console.WriteLine("Owner is " + account.Owner+ " Balance:" + account.Balance);
-
-            //third Task
-            BankAccount2 obj = new BankAccount2("Max",3000);
-            BankAccount2 obj2 = new BankAccount2(obj);
-            Console.WriteLine(obj2.Owner +" has " +obj2.Balance);
+            Console.WriteLine("Owner is " + account.Owner + " Balance:" + account.Balance);
         }
+    }
+    // Aufgabe 1 – Constructor Chaining mit this
+    //Erstelle eine Klasse Person mit:
+    //- Attribut Name (string)
+    //- Attribut Age (int)
+    //Anforderungen:
+    //1. Erstelle einen Konstruktor mit zwei Parametern (name, age).
+    //2. Erstelle einen zweiten Konstruktor nur mit name.
+    //3. Der zweite Konstruktor soll mit this den ersten Konstruktor aufrufen.
+    //4. Wenn nur der Name übergeben wird, soll das Alter automatisch 18 sein.
+
+    class Person
+    {
+        string name;
+        int age;
+
+
+        // Wichtig :this(name) bedeutet rufe den anderen Konstruktor, der nur den Parameter hat auf, dann führe
+        //diesen Konstrukor auf
+
+        public Person(string name, int age)
+        {
+            this.name = name;
+            this.age = age;
+        }
+
+        // Führe zuerst einene Kontruktor, der diese Argumente braucht dann führe diesen Konstruktor aus
+        public Person(string name) : this(name, 18) // Das heißt Alter ist immer gleich 18 bei diesem Konstruktor
+        {
+            this.name = name;
+        }
+
+        //Aufgabe 2 – Constructor Chaining mit base
+        //Erstelle eine Elternklasse Vehicle und eine Kindklasse Car.
+
+        //Klasse Vehicle:
+        //- Attribut Brand (string)
+        //- Konstruktor mit einem Parameter brand.
+        //Klasse Car:
+        //- Attribut HorsePower (int)
+        //- Konstruktor mit zwei Parametern (brand, horsePower).
+        //- Der Konstruktor muss mit base den Konstruktor der Elternklasse aufrufen.
+        //- Anschließend soll HorsePower gesetzt werden.
+
+        class Vehicle
+        {
+            string brand;
+            public Vehicle(string brand)
+            {
+                this.brand = brand;
+            }
+        }
+
+        class Car : Vehicle
+        {
+            int horsePower;
+            // Base ruft den Konstruktor aus der Oberklasse zuerst auf, dann wird dieser Konstruktor aufgerufen
+            public Car(string brand, int horsePower) : base(brand)
+            {
+                horsePower = 30;
+            }
+        }
+
     }
 }
 
