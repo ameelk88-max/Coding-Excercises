@@ -1,8 +1,8 @@
-﻿using System.Runtime.ConstrainedExecution;
-using System.Xml.Linq;
+﻿namespace Constructors_short_Excercises
+{ 
+    // Constructors Questions
 
-namespace Constructors_short_Excercises
-{
+
     /* Task 1, easy: Create a class called "Car" with the properties Brand and Year.
     Write a constructor that sets both values. In the program, create a car and print its data to the console.     Schwierigkeit: Einfach     */
 
@@ -36,11 +36,10 @@ namespace Constructors_short_Excercises
 
     }
 
-    /* Task 3, hard: Create a class called "Student" with a Name and a list of grades.
-     * The constructor should check that the name is not empty, otherwise throw an 
-     * exception. Also write a copy constructor that creates an independent copy of
-     * an existing student, including its own grades list. Prove in the program that
-     * changing the copy does not change the original.*/
+        public BankAccount(string owner) : this (owner, 0) // "this" will use the last constructor and gives it owner string and 0 as parameters, because it has exactly same number of parameters  
+        {
+            
+        }
 
 
     class Student
@@ -56,6 +55,7 @@ namespace Constructors_short_Excercises
         }
 
     }
+
 
 
     internal class Program
@@ -135,3 +135,4 @@ namespace Constructors_short_Excercises
 
     }
 }
+
